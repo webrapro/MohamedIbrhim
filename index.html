@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mohamed Ibrahim WoodWorks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--gold:#d4a373;
+--gold2:#e7c08f;
+--bg:#0c0907;
+--card:#16120f;
+--text:#f5eee5;
+--muted:#9d8d79;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Cairo',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 50px;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(15px);
+z-index:9999;
+border-bottom:1px solid rgba(212,163,115,.15);
+}
+
+.logo{
+font-family:'Amiri',serif;
+font-size:28px;
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+color:var(--muted);
+text-decoration:none;
+font-size:14px;
+font-weight:700;
+transition:.3s;
+cursor:pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1920&auto=format&fit=crop') center/cover;
+filter:brightness(.25);
+transform:scale(1.1);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+padding:20px;
+}
+
+.hero-badge{
+display:inline-block;
+padding:8px 20px;
+border:1px solid rgba(212,163,115,.4);
+border-radius:50px;
+font-size:12px;
+letter-spacing:2px;
+color:var(--gold);
+margin-bottom:25px;
+}
+
+.hero h1{
+font-family:'Amiri',serif;
+font-size:clamp(45px,8vw,90px);
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+display:block;
+color:var(--gold);
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:2;
+color:#ddd;
+}
+
+.hero-btns{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:10px;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.btn-primary{
+background:var(--gold);
+color:#000;
+}
+
+.btn-primary:hover{
+background:var(--gold2);
+transform:translateY(-3px);
+}
+
+.btn-outline{
+border:1px solid var(--gold);
+color:var(--gold);
+background:transparent;
+}
+
+.btn-outline:hover{
+background:rgba(212,163,115,.1);
+}
+
+/* SECTION */
+
+section{
+padding:120px 25px 80px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-family:'Amiri',serif;
+font-size:55px;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.section-title p{
+color:var(--muted);
+}
+
+/* FILTERS */
+
+.filters{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:50px;
+}
+
+.filter-btn{
+padding:12px 24px;
+border-radius:50px;
+border:1px solid rgba(212,163,115,.2);
+background:transparent;
+color:var(--muted);
+cursor:pointer;
+font-family:'Cairo',sans-serif;
+font-weight:700;
+transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+background:var(--gold);
+color:#000;
+}
+
+/* GALLERY */
+
+.gallery{
+columns:4 250px;
+column-gap:18px;
+max-width:1600px;
+margin:auto;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+margin-bottom:18px;
+border-radius:18px;
+break-inside:avoid;
+cursor:pointer;
+background:var(--card);
+}
+
+.gallery-item img{
+width:100%;
+display:block;
+transition:.5s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.08);
+}
+
+.gallery-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+display:flex;
+align-items:flex-end;
+padding:20px;
+opacity:0;
+transition:.4s;
+}
+
+.gallery-item:hover .gallery-overlay{
+opacity:1;
+}
+
+.gallery-overlay span{
+color:#fff;
+font-size:14px;
+font-weight:700;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+max-width:1300px;
+margin:auto;
+}
+
+.service{
+background:var(--card);
+padding:35px;
+border-radius:20px;
+border:1px solid rgba(212,163,115,.08);
+transition:.4s;
+}
+
+.service:hover{
+transform:translateY(-7px);
+border-color:rgba(212,163,115,.35);
+}
+
+.service-icon{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.service h3{
+font-size:24px;
+margin-bottom:12px;
+color:var(--gold);
+font-family:'Amiri',serif;
+}
+
+.service p{
+color:var(--muted);
+line-height:2;
+}
+
+/* CONTACT */
+
+.contact-box{
+max-width:900px;
+margin:auto;
+background:var(--card);
+padding:40px;
+border-radius:25px;
+}
+
+.contact-box h3{
+font-size:35px;
+font-family:'Amiri',serif;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.contact-box p{
+line-height:2;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.contact-btn{
+margin-top:15px;
+}
+
+/* FULLSCREEN */
+
+.viewer{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.95);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:99999;
+}
+
+.viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+}
+
+.viewer-close{
+position:absolute;
+top:30px;
+left:30px;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+/* WA */
+
+.wa{
+position:fixed;
+bottom:25px;
+left:25px;
+width:65px;
+height:65px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+color:white;
+z-index:9999;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+padding:0 20px;
+}
+
+.logo{
+font-size:20px;
+}
+
+.nav-links{
+gap:15px;
+}
+
+.nav-links a{
+font-size:12px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.section-title h2{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop autoplay>
+<source src="music0.mp3" type="audio/mpeg">
+</audio>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">
+Mohamed Ibrahim WoodWorks
+</div>
+
+<div class="nav-links">
+<a href="#home" class="active">الرئيسية</a>
+<a href="#gallery">الأعمال</a>
+<a href="#services">الخدمات</a>
+<a href="#contact">تواصل</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+LUXURY WOODWORK
+</div>
+
+<h1>
+نجارة وأثاث
+<span>مستوى عالمي</span>
+</h1>
+
+<p>
+تنفيذ جميع أعمال النجارة والأثاث الفاخر والمطابخ والأبواب والديكورات الخشبية بأعلى جودة وتشطيب احترافي
+</p>
+
+<div class="hero-btns">
+
+<a href="#gallery" class="btn btn-primary">
+🏛️ شاهد أعمالنا
+</a>
+
+<a href="https://wa.me/97470651717" target="_blank" class="btn btn-outline">
+💬 واتساب
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="section-title">
+<h2>معرض الأعمال</h2>
+<p>أحدث أعمال Mohamed Ibrahim WoodWorks</p>
+</div>
+
+<div class="filters">
+
+<button class="filter-btn active" onclick="filterGallery('all',this)">الكل</button>
+
+<button class="filter-btn" onclick="filterGallery('kitchens',this)">مطابخ</button>
+
+<button class="filter-btn" onclick="filterGallery('doors',this)">أبواب</button>
+
+<button class="filter-btn" onclick="filterGallery('DressingRooms',this)">دريسنج</button>
+
+<button class="filter-btn" onclick="filterGallery('ClassicFurniture',this)">كلاسيك</button>
+
+<button class="filter-btn" onclick="filterGallery('WoodenDecorations',this)">ديكورات</button>
+
+<button class="filter-btn" onclick="filterGallery('other',this)">أخرى</button>
+
+</div>
+
+<div class="gallery" id="galleryContainer"></div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="section-title">
+<h2>خدماتنا</h2>
+<p>خدمات متكاملة بأعلى جودة</p>
+</div>
+
+<div class="services">
+
+<div class="service">
+<div class="service-icon">🍳</div>
+<h3>مطابخ</h3>
+<p>
+تصميم وتنفيذ مطابخ مودرن وكلاسيك بأفضل الخامات والتشطيبات.
+</p>
+</div>
+
+<div class="service">
+<div class="service-icon">🚪</div>
+<h3>أبواب</h3>
+<p>
+تنفيذ جميع أنواع الأبواب الداخلية والخارجية بأعلى جودة.
+</p>
+</div>
+
+<div class="service">
+<div class="service-icon">🪑</div>
+<h3>أثاث كلاسيك</h3>
+<p>
+أثاث فاخر بتصميمات أوروبية وتشطيبات احترافية.
+</p>
+</div>
+
+<div class="service">
+<div class="service-icon">🪞</div>
+<h3>ديكورات خشبية</h3>
+<p>
+ديكورات وأسقف وإكسسوارات خشبية عصرية وفاخرة.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+<h2>تواصل معنا</h2>
+<p>للطلب والاستفسار</p>
+</div>
+
+<div class="contact-box">
+
+<h3>Mohamed Ibrahim WoodWorks</h3>
+
+<p>
+نقدم أفضل خدمات النجارة والأثاث والديكورات الخشبية بخبرة وجودة عالية.
+</p>
+
+<a href="https://wa.me/97470651717" target="_blank" class="btn btn-primary contact-btn">
+💬 تواصل عبر واتساب
+</a>
+
+</div>
+
+</section>
+
+<!-- FULLSCREEN -->
+
+<div class="viewer" id="viewer">
+
+<div class="viewer-close" onclick="closeViewer()">
+✕
+</div>
+
+<img id="viewerImg">
+
+</div>
+
+<!-- WA -->
+
+<a href="https://wa.me/97470651717" target="_blank" class="wa">
+💬
+</a>
+
+<script>
+
+// ================= IMAGES =================
+
+const DATA = {
+
+kitchens:[
+'kitchens/kitchens1.jpg',
+'kitchens/kitchens2.jpg',
+'kitchens/kitchens3.jpg',
+'kitchens/kitchens4.jpg',
+'kitchens/kitchens5.jpg',
+'kitchens/kitchens6.jpg',
+'kitchens/kitchens7.jpg'
+],
+
+doors:[
+'doors/door1.jpg',
+'doors/door2.jpg',
+'doors/door3.jpg',
+'doors/door4.jpg',
+'doors/door5.jpg',
+'doors/door6.jpg',
+'doors/door7.jpg',
+'doors/door8.jpg',
+'doors/door9.jpg',
+'doors/door10.jpg',
+'doors/door11.jpg',
+'doors/door12.jpg',
+'doors/door13.jpg',
+'doors/door14.jpg',
+'doors/door15.jpg',
+'doors/door16.jpg',
+'doors/door17.jpg',
+'doors/door18.jpg',
+'doors/door19.jpg',
+'doors/door20.jpg',
+'doors/door21.jpg',
+'doors/door22.jpg',
+'doors/door23.jpg'
+],
+
+DressingRooms:[
+'DressingRooms/DressingRooms1.jpg',
+'DressingRooms/DressingRooms2.jpg',
+'DressingRooms/DressingRooms3.jpg',
+'DressingRooms/DressingRooms4.jpg',
+'DressingRooms/DressingRooms5.jpg',
+'DressingRooms/DressingRooms6.jpg',
+'DressingRooms/DressingRooms7.jpg'
+],
+
+ClassicFurniture:[
+'ClassicFurniture/ClassicFurniture1.jpg',
+'ClassicFurniture/ClassicFurniture2.jpg',
+'ClassicFurniture/ClassicFurniture3.jpg',
+'ClassicFurniture/ClassicFurniture4.jpg',
+'ClassicFurniture/ClassicFurniture5.jpg',
+'ClassicFurniture/ClassicFurniture6.jpg',
+'ClassicFurniture/ClassicFurniture7.jpg',
+'ClassicFurniture/ClassicFurniture8.jpg',
+'ClassicFurniture/ClassicFurniture9.jpg',
+'ClassicFurniture/ClassicFurniture10.jpg',
+'ClassicFurniture/ClassicFurniture11.jpg',
+'ClassicFurniture/ClassicFurniture12.jpg'
+],
+
+WoodenDecorations:[
+'WoodenDecorations/WoodenDecorations1.jpg',
+'WoodenDecorations/WoodenDecorations2.jpg',
+'WoodenDecorations/WoodenDecorations3.jpg',
+'WoodenDecorations/WoodenDecorations4.jpg',
+'WoodenDecorations/WoodenDecorations5.jpg',
+'WoodenDecorations/WoodenDecorations6.jpg',
+'WoodenDecorations/WoodenDecorations7.jpg',
+'WoodenDecorations/WoodenDecorations8.jpg',
+'WoodenDecorations/WoodenDecorations9.jpg',
+'WoodenDecorations/WoodenDecorations10.jpg',
+'WoodenDecorations/WoodenDecorations11.jpg',
+'WoodenDecorations/WoodenDecorations12.jpg',
+'WoodenDecorations/WoodenDecorations13.jpg',
+'WoodenDecorations/WoodenDecorations14.jpg',
+'WoodenDecorations/WoodenDecorations15.jpg',
+'WoodenDecorations/WoodenDecorations16.jpg',
+'WoodenDecorations/WoodenDecorations17.jpg',
+'WoodenDecorations/WoodenDecorations18.jpg',
+'WoodenDecorations/WoodenDecorations19.jpg',
+'WoodenDecorations/WoodenDecorations20.jpg',
+'WoodenDecorations/WoodenDecorations21.jpg',
+'WoodenDecorations/WoodenDecorations22.jpg',
+'WoodenDecorations/WoodenDecorations23.jpg',
+'WoodenDecorations/WoodenDecorations24.jpg',
+'WoodenDecorations/WoodenDecorations25.jpg',
+'WoodenDecorations/WoodenDecorations26.jpg',
+'WoodenDecorations/WoodenDecorations27.jpg',
+'WoodenDecorations/WoodenDecorations28.jpg',
+'WoodenDecorations/WoodenDecorations29.jpg',
+'WoodenDecorations/WoodenDecorations30.jpg',
+'WoodenDecorations/WoodenDecorations31.jpg',
+'WoodenDecorations/WoodenDecorations32.jpg',
+'WoodenDecorations/WoodenDecorations33.jpg',
+'WoodenDecorations/WoodenDecorations34.jpg',
+'WoodenDecorations/WoodenDecorations35.jpg',
+'WoodenDecorations/WoodenDecorations36.jpg',
+'WoodenDecorations/WoodenDecorations37.jpg',
+'WoodenDecorations/WoodenDecorations38.jpg',
+'WoodenDecorations/WoodenDecorations39.jpg',
+'WoodenDecorations/WoodenDecorations40.jpg'
+],
+
+other:[
+'other/other1.jpg',
+'other/other2.jpg',
+'other/other3.jpg',
+'other/other4.jpg',
+'other/other5.jpg'
+]
+
+};
+
+// ================= GALLERY =================
+
+const gallery = document.getElementById('galleryContainer');
+
+function createGallery(type='all'){
+
+gallery.innerHTML='';
+
+let images=[];
+
+if(type==='all'){
+Object.values(DATA).forEach(arr=>{
+images.push(...arr);
+});
+}else{
+images = DATA[type];
+}
+
+images.forEach(src=>{
+
+const item=document.createElement('div');
+
+item.className='gallery-item';
+
+item.innerHTML=`
+<img src="${src}" loading="lazy">
+<div class="gallery-overlay">
+<span>Mohamed Ibrahim WoodWorks</span>
+</div>
+`;
+
+item.onclick=()=>openViewer(src);
+
+gallery.appendChild(item);
+
+});
+
+}
+
+createGallery();
+
+// ================= FILTER =================
+
+function filterGallery(type,btn){
+
+document.querySelectorAll('.filter-btn')
+.forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+createGallery(type);
+
+}
+
+// ================= VIEWER =================
+
+function openViewer(src){
+
+document.getElementById('viewer').style.display='flex';
+
+document.getElementById('viewerImg').src=src;
+
+}
+
+function closeViewer(){
+
+document.getElementById('viewer').style.display='none';
+
+}
+
+// ================= MUSIC =================
+
+const music=document.getElementById('bgMusic');
+
+document.addEventListener('click',()=>{
+
+music.play().catch(()=>{});
+
+},{once:true});
+
+</script>
+
+</body>
+</html>
